@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Chimera | Aggressive 6-Month AI Transformation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --primary: #0f0f0f;
+            --accent: #ff3d00;
+            --accent-glow: rgba(255, 61, 0, 0.3);
+            --gold: #ffa000;
+            --green: #00e676;
+            --red: #ff1744;
+            --blue: #2979ff;
+            --purple: #d500f9;
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --bg-card-hover: #1a1a1a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --border: #2a2a2a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255, 61, 0, 0.08) 0%, transparent 70%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(255,255,255,0.02) 50px);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--accent);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 5px var(--accent-glow); }
+            50% { box-shadow: 0 0 20px var(--accent-glow), 0 0 40px rgba(255, 61, 0, 0.1); }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #ff3d00 50%, #ffa000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat .number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .hero-stat .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Sections */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Current vs Future */
+        .transformation-grid {
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr;
+            gap: 0;
+            align-items: start;
+        }
+
+        .state-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .state-card.current { border-left: 3px solid var(--red); }
+        .state-card.future { border-left: 3px solid var(--green); }
+
+        .state-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .state-card.current h3 { color: var(--red); }
+        .state-card.future h3 { color: var(--green); }
+
+        .state-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .state-item .icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+
+        .arrow-column {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent);
+            padding-top: 4rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent), var(--gold), var(--green));
+            border-radius: 3px;
+        }
+
+        .phase {
+            position: relative;
+            margin-bottom: 4rem;
+            padding-left: 2rem;
+        }
+
+        .phase::before {
+            content: '';
+            position: absolute;
+            left: -3.35rem;
+            top: 0.5rem;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            background: var(--bg-dark);
+        }
+
+        .phase:nth-child(2)::before { border-color: var(--gold); }
+        .phase:nth-child(3)::before { border-color: var(--green); }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .phase-tag {
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .phase:nth-child(1) .phase-tag { background: rgba(255, 61, 0, 0.15); color: var(--accent); }
+        .phase:nth-child(2) .phase-tag { background: rgba(255, 160, 0, 0.15); color: var(--gold); }
+        .phase:nth-child(3) .phase-tag { background: rgba(0, 230, 118, 0.15); color: var(--green); }
+
+        .phase-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .phase-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .initiative-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .initiative-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .initiative-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .initiative-card .card-num {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .initiative-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .initiative-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .initiative-card .impact {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background: rgba(0, 230, 118, 0.1);
+            color: var(--green);
+        }
+
+        /* Aggressive Targets Table */
+        .targets-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        .targets-table th {
+            text-align: left;
+            padding: 1rem 1.5rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .targets-table td {
+            padding: 1rem 1.5rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .targets-table tr:hover { background: rgba(255, 61, 0, 0.03); }
+
+        .target-value {
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .target-value.aggressive { color: var(--accent); }
+        .target-value.current { color: var(--text-muted); }
+        .target-value.good { color: var(--green); }
+
+        .delta {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .delta.up { background: rgba(0, 230, 118, 0.1); color: var(--green); }
+        .delta.down { background: rgba(255, 23, 68, 0.1); color: var(--red); }
+
+        /* 20 Workflows */
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .workflow-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workflow-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .workflow-item:hover::before { opacity: 1; }
+        .workflow-item:hover { border-color: rgba(255, 61, 0, 0.3); }
+
+        .workflow-num {
+            font-size: 2rem;
+            font-weight: 900;
+            color: rgba(255, 61, 0, 0.15);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .workflow-item h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.4rem;
+        }
+
+        .workflow-item p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Bandwidth Shift */
+        .bandwidth-bars {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .bandwidth-row {
+            display: grid;
+            grid-template-columns: 200px 1fr 60px 60px 60px;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bandwidth-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .bar-container {
+            position: relative;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 1s ease;
+            position: relative;
+        }
+
+        .bar.m0 { background: rgba(255, 23, 68, 0.4); }
+        .bar.m3 { background: rgba(255, 160, 0, 0.4); position: absolute; top: 0; }
+        .bar.m6 { background: rgba(0, 230, 118, 0.4); position: absolute; top: 0; }
+
+        .bandwidth-val {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .bandwidth-val.v0 { color: var(--red); }
+        .bandwidth-val.v3 { color: var(--gold); }
+        .bandwidth-val.v6 { color: var(--green); }
+
+        /* Tech Stack */
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .stack-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stack-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+        .stack-card .stack-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+        .stack-card h4 { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 0.3rem; }
+        .stack-card p { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* Architecture */
+        .arch-layers {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .arch-layer {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .arch-layer:hover { border-color: var(--accent); }
+
+        .layer-num {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--accent);
+            min-width: 50px;
+        }
+
+        .layer-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .layer-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .layer-arrow {
+            text-align: center;
+            color: var(--accent);
+            font-size: 1.2rem;
+            padding: 0.3rem 0;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 80px; height: 80px;
+            background: radial-gradient(circle, var(--accent-glow), transparent);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .kpi-category {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        .kpi-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-values {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .kpi-before {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .kpi-after {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--green);
+        }
+
+        .kpi-card .kpi-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Weekly Sprints */
+        .sprint-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .sprint-week {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .sprint-week:hover { border-color: var(--accent); }
+
+        .sprint-week .week-num {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .sprint-week h5 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .sprint-week p {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: radial-gradient(ellipse at 50% 50%, rgba(255, 61, 0, 0.06) 0%, transparent 70%);
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        /* Non-negotiable rules */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
+            padding: 1.5rem;
+        }
+
+        .rule-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .rule-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .transformation-grid { grid-template-columns: 1fr; }
+            .arrow-column { transform: rotate(90deg); padding: 1rem 0; }
+            .bandwidth-row { grid-template-columns: 1fr; gap: 0.5rem; }
+            .nav-links { display: none; }
+            .hero-stats { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+    <div class="nav-logo">CHIMERA</div>
+    <div class="nav-links">
+        <a href="#vision">Vision</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#workflows">Workflows</a>
+        <a href="#kpis">KPIs</a>
+        <a href="#sprints">Sprints</a>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-badge">Classified: Internal Strategy</div>
+    <h1>Project Chimera</h1>
+    <p class="hero-subtitle">Transforming a 10-member team into India's #1 AI-first performance marketing force. Not in a year. In 6 months.</p>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <div class="number">3x</div>
+            <div class="label">Productivity Multiplier</div>
+        </div>
+        <div class="hero-stat">
+            <div class="number">180</div>
+            <div class="label">Days to Transform</div>
+        </div>
+        <div class="hero-stat">
+            <div class="number">20</div>
+            <div class="label">AI Workflows</div>
+        </div>
+        <div class="hero-stat">
+            <div class="number">90%</div>
+            <div class="label">Automation Target</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Vision: Current vs Future -->
+<section class="section" id="vision">
+    <div class="section-header">
+        <div class="section-label">The Transformation</div>
+        <h2 class="section-title">Where We Are vs. Where We'll Be</h2>
+        <p class="section-desc">A complete overhaul of how the team operates. No half-measures.</p>
+    </div>
+
+    <div class="transformation-grid">
+        <div class="state-card current">
+            <h3>Month 0 &mdash; Current State</h3>
+            <div class="state-item"><span class="icon">&#10060;</span><span>80% manual data pulling & report building</span></div>
+            <div class="state-item"><span class="icon">&#10060;</span><span>Manual campaign setup, budget pacing & bid adjustments</span></div>
+            <div class="state-item"><span class="icon">&#10060;</span><span>Fragmented A/B testing with manual analysis</span></div>
+            <div class="state-item"><span class="icon">&#10060;</span><span>CPA/ROAS-based, platform-level optimization only</span></div>
+            <div class="state-item"><span class="icon">&#10060;</span><span>70% time on execution, 30% on strategy</span></div>
+            <div class="state-item"><span class="icon">&#10060;</span><span>48-hour lag to detect anomalies</span></div>
+            <div class="state-item"><span class="icon">&#10060;</span><span>2 experiments per month</span></div>
+            <div class="state-item"><span class="icon">&#10060;</span><span>20%+ budget wasted on fatigued creatives</span></div>
+        </div>
+
+        <div class="arrow-column">&#10132;</div>
+
+        <div class="state-card future">
+            <h3>Month 6 &mdash; Target State</h3>
+            <div class="state-item"><span class="icon">&#9989;</span><span>95% automated, AI-surfaced proactive insights</span></div>
+            <div class="state-item"><span class="icon">&#9989;</span><span>90% campaign setup & optimization automated</span></div>
+            <div class="state-item"><span class="icon">&#9989;</span><span>Automated creative fatigue detection & performance prediction</span></div>
+            <div class="state-item"><span class="icon">&#9989;</span><span>LTV-based bidding with predictive budget allocation</span></div>
+            <div class="state-item"><span class="icon">&#9989;</span><span>10% execution oversight, 90% strategy</span></div>
+            <div class="state-item"><span class="icon">&#9989;</span><span>&lt;4 hours to detect & act on anomalies</span></div>
+            <div class="state-item"><span class="icon">&#9989;</span><span>10 experiments per month (5x increase)</span></div>
+            <div class="state-item"><span class="icon">&#9989;</span><span>&lt;5% budget on fatigued creatives</span></div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Aggressive Timeline -->
+<section class="section" id="timeline">
+    <div class="section-header">
+        <div class="section-label">Execution Roadmap</div>
+        <h2 class="section-title">Aggressive 3-Phase Assault</h2>
+        <p class="section-desc">No buffer time. Every week has a deliverable. Every month has a milestone.</p>
+    </div>
+
+    <div class="timeline">
+        <!-- Phase 1 -->
+        <div class="phase">
+            <div class="phase-header">
+                <span class="phase-tag">Phase 1 &mdash; Months 1-2</span>
+                <span class="phase-title">Foundations & Firepower</span>
+            </div>
+            <p class="phase-subtitle">Kill manual work. Build the data backbone. Train the team. Zero excuses.</p>
+            <div class="initiative-grid">
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 01</div>
+                    <h4>Centralized Data Warehouse</h4>
+                    <p>Deploy Fivetran/Airbyte connectors to ingest all Google, Meta, SRN & programmatic data into BigQuery. Daily syncs. Zero manual exports.</p>
+                    <span class="impact">95% data collection time saved</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 02</div>
+                    <h4>Automated Reporting Suite</h4>
+                    <p>Looker/Tableau dashboards connected to warehouse. Pacing, channel mix, deep-dive templates. Self-serve, always-on.</p>
+                    <span class="impact">20 hrs/week &#8594; &lt;2 hrs/week</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 03</div>
+                    <h4>Anomaly Detection System</h4>
+                    <p>AI agent monitoring CPA, spend, CVR with statistical deviation alerts to Slack in real-time. No more Monday morning surprises.</p>
+                    <span class="impact">90% faster issue detection</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 04</div>
+                    <h4>Team AI Bootcamp</h4>
+                    <p>Structured training: prompt engineering, Claude workflows, GitHub repos, data APIs, automation pipelines. Marketers become operators.</p>
+                    <span class="impact">100% team AI-capable</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 05</div>
+                    <h4>Competitor Intelligence Bot</h4>
+                    <p>Automated monitoring of competitor ads, category installs, promotional trends. Daily Slack summaries. Weekends included.</p>
+                    <span class="impact">Always-on market awareness</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 06</div>
+                    <h4>Signal Quality Upgrades</h4>
+                    <p>Advanced CAPI integrations for Meta & Google. Improve event pipelines. Better signals = better algorithm optimization = lower CPA.</p>
+                    <span class="impact">5-10% CPA improvement potential</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="phase">
+            <div class="phase-header">
+                <span class="phase-tag">Phase 2 &mdash; Months 3-4</span>
+                <span class="phase-title">Scale & Intelligence</span>
+            </div>
+            <p class="phase-subtitle">From reactive to predictive. Build the AI brain that never sleeps.</p>
+            <div class="initiative-grid">
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 07</div>
+                    <h4>CPA Prediction Engine</h4>
+                    <p>XGBoost/Prophet model using 12+ months of data to predict campaign-level CPA 7 days ahead. Proactive budget shifts before problems hit.</p>
+                    <span class="impact">85%+ prediction accuracy</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 08</div>
+                    <h4>Creative Fatigue Detection</h4>
+                    <p>ML model analyzing CTR, CVR decay curves. Auto-flags saturated creatives. Generates daily "Creative Refresh Needed" reports.</p>
+                    <span class="impact">70% less spend on fatigued creatives</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 09</div>
+                    <h4>Auto Root Cause Analysis</h4>
+                    <p>When CPA spikes, the system auto-decomposes by campaign, ad group, creative, geo. Output: "CPA +15%, 70% driven by Campaign X in Mumbai."</p>
+                    <span class="impact">Hours &#8594; minutes for insights</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 10</div>
+                    <h4>Creative Intelligence System</h4>
+                    <p>AI analyzes which hooks, messages, offers, formats win by audience & geo. Data-backed creative strategy, not gut feeling.</p>
+                    <span class="impact">30%+ creative win rate</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 11</div>
+                    <h4>Campaign Automation Engine</h4>
+                    <p>Smartly-powered campaign setup from templates. Auto-duplication, budget allocation, creative uploads. Launch in minutes, not hours.</p>
+                    <span class="impact">80% faster campaign launches</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 12</div>
+                    <h4>AI Insight Generator</h4>
+                    <p>Continuous performance analysis surfacing rising CPAs, declining CTRs, creative fatigue, geo anomalies. Auto-distributed every morning.</p>
+                    <span class="impact">Zero blind spots</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="phase">
+            <div class="phase-header">
+                <span class="phase-tag">Phase 3 &mdash; Months 5-6</span>
+                <span class="phase-title">Dominance Mode</span>
+            </div>
+            <p class="phase-subtitle">Full AI-first operations. The team becomes India's benchmark.</p>
+            <div class="initiative-grid">
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 13</div>
+                    <h4>Budget Allocation Engine</h4>
+                    <p>Linear programming model optimizing daily/weekly spend across all channels & campaigns. Maximizes conversions for any given budget.</p>
+                    <span class="impact">5-10% lower blended CPA</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 14</div>
+                    <h4>LTV-Based Bidding</h4>
+                    <p>BG/NBD + Gamma-Gamma models predicting 90-day LTV at acquisition. Push values to ad platforms via CAPI. Bid for value, not volume.</p>
+                    <span class="impact">15%+ increase in 90-day ROI</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 15</div>
+                    <h4>Generative Creative at Scale</h4>
+                    <p>AI-powered multilingual voiceovers, regional messaging, dynamic product ads. 10x creative output without 10x production cost.</p>
+                    <span class="impact">10x creative volume</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 16</div>
+                    <h4>AI Marketing Copilot</h4>
+                    <p>Internal Claude-powered assistant. Ask: "Which campaigns had lowest CPA yesterday?" or "Where should I shift budget?" Instant answers.</p>
+                    <span class="impact">Instant insight access for all</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 17</div>
+                    <h4>Real-Time Performance Alerts</h4>
+                    <p>Live monitoring with auto-triggered actions. CPA spike? Auto-pause. CTR dropping? Auto-flag. Weekend coverage on autopilot.</p>
+                    <span class="impact">24/7 automated vigilance</span>
+                </div>
+                <div class="initiative-card">
+                    <div class="card-num">Initiative 18</div>
+                    <h4>Experimentation Machine</h4>
+                    <p>AI generates test hypotheses. Auto-sets up experiments. Auto-analyzes results. Searchable learning repo. 10 experiments/month.</p>
+                    <span class="impact">5x experimentation velocity</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 20 AI Workflows -->
+<section class="section" id="workflows">
+    <div class="section-header">
+        <div class="section-label">AI Arsenal</div>
+        <h2 class="section-title">20 AI Workflows to Build</h2>
+        <p class="section-desc">Each one eliminates hours of manual work. Together, they create an unstoppable machine.</p>
+    </div>
+
+    <div class="workflow-grid">
+        <div class="workflow-item"><div class="workflow-num">01</div><h4>Daily Performance Intelligence Bot</h4><p>Auto-generated morning insights via Slack/email covering CPA, CTR, geo shifts</p></div>
+        <div class="workflow-item"><div class="workflow-num">02</div><h4>CPA Anomaly Detection</h4><p>Real-time alerts when CPA deviates beyond thresholds with root cause flags</p></div>
+        <div class="workflow-item"><div class="workflow-num">03</div><h4>Creative Fatigue Engine</h4><p>Detects declining CTR, rising CPA patterns and triggers creative refresh alerts</p></div>
+        <div class="workflow-item"><div class="workflow-num">04</div><h4>Creative Performance Intel</h4><p>Identifies winning hooks, messages, offers by audience segment and geography</p></div>
+        <div class="workflow-item"><div class="workflow-num">05</div><h4>Competitor Intelligence</h4><p>Monitors competitor ads, install rankings, promo trends with weekly summaries</p></div>
+        <div class="workflow-item"><div class="workflow-num">06</div><h4>Experiment Tracker</h4><p>Auto-logs experiments, tracks outcomes, builds searchable learning repository</p></div>
+        <div class="workflow-item"><div class="workflow-num">07</div><h4>Campaign Setup Automation</h4><p>Template-based campaign creation via Smartly with auto budget & creative upload</p></div>
+        <div class="workflow-item"><div class="workflow-num">08</div><h4>Budget Allocation AI</h4><p>Analyzes marginal returns, recommends optimal cross-channel spend distribution</p></div>
+        <div class="workflow-item"><div class="workflow-num">09</div><h4>Narrative Report Generator</h4><p>Converts raw data into structured weekly/monthly performance narratives</p></div>
+        <div class="workflow-item"><div class="workflow-num">10</div><h4>Creative Scaling Generator</h4><p>AI-generated multilingual voiceovers, regional variations, dynamic product ads</p></div>
+        <div class="workflow-item"><div class="workflow-num">11</div><h4>Audience Expansion Analyzer</h4><p>Identifies scalable audience segments based on performance data patterns</p></div>
+        <div class="workflow-item"><div class="workflow-num">12</div><h4>Geo Performance Intelligence</h4><p>Flags geographic performance outliers for targeted budget & messaging</p></div>
+        <div class="workflow-item"><div class="workflow-num">13</div><h4>Install Velocity Tracker</h4><p>Monitors daily install trends, flags unusual spikes or drops instantly</p></div>
+        <div class="workflow-item"><div class="workflow-num">14</div><h4>Creative Hook Analyzer</h4><p>Breaks down ad components (hook, offer, CTA) to identify performance drivers</p></div>
+        <div class="workflow-item"><div class="workflow-num">15</div><h4>Learning Repository</h4><p>Searchable database of all experiment outcomes and campaign insights</p></div>
+        <div class="workflow-item"><div class="workflow-num">16</div><h4>Weekend Monitoring Bot</h4><p>Ensures zero-gap campaign monitoring during weekends and holidays</p></div>
+        <div class="workflow-item"><div class="workflow-num">17</div><h4>Offer Performance Analyzer</h4><p>Tracks promotional structure effectiveness across campaigns and segments</p></div>
+        <div class="workflow-item"><div class="workflow-num">18</div><h4>Creative Production Planner</h4><p>AI recommends which creative formats to scale based on performance data</p></div>
+        <div class="workflow-item"><div class="workflow-num">19</div><h4>Channel Efficiency Comparator</h4><p>Cross-channel performance comparison for optimal media mix decisions</p></div>
+        <div class="workflow-item"><div class="workflow-num">20</div><h4>AI Marketing Copilot</h4><p>Internal Claude assistant for instant performance Q&A and recommendations</p></div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Team Bandwidth Shift -->
+<section class="section">
+    <div class="section-header">
+        <div class="section-label">Team Impact</div>
+        <h2 class="section-title">Bandwidth Transformation</h2>
+        <p class="section-desc">From execution-heavy to strategy-dominant. This is where the 3x multiplier comes from.</p>
+    </div>
+
+    <table class="targets-table">
+        <thead>
+            <tr>
+                <th>Activity</th>
+                <th>Month 0</th>
+                <th>Month 3</th>
+                <th>Month 6</th>
+                <th>Shift</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Manual Reporting & Data Pulling</td>
+                <td><span class="target-value current">30%</span></td>
+                <td><span class="target-value" style="color: var(--gold);">5%</span></td>
+                <td><span class="target-value good">&lt;2%</span></td>
+                <td><span class="delta down">-28%</span></td>
+            </tr>
+            <tr>
+                <td>Campaign Setup & Execution</td>
+                <td><span class="target-value current">40%</span></td>
+                <td><span class="target-value" style="color: var(--gold);">25%</span></td>
+                <td><span class="target-value good">10%</span></td>
+                <td><span class="delta down">-30%</span></td>
+            </tr>
+            <tr>
+                <td>Basic Optimization (Bids/Budgets)</td>
+                <td><span class="target-value current">15%</span></td>
+                <td><span class="target-value" style="color: var(--gold);">10%</span></td>
+                <td><span class="target-value good">3%</span></td>
+                <td><span class="delta down">-12%</span></td>
+            </tr>
+            <tr>
+                <td><strong>Strategic Analysis & Growth Hacking</strong></td>
+                <td><span class="target-value current">10%</span></td>
+                <td><span class="target-value" style="color: var(--gold);">40%</span></td>
+                <td><span class="target-value aggressive">50%</span></td>
+                <td><span class="delta up">+40%</span></td>
+            </tr>
+            <tr>
+                <td><strong>AI System Development & Oversight</strong></td>
+                <td><span class="target-value current">5%</span></td>
+                <td><span class="target-value" style="color: var(--gold);">20%</span></td>
+                <td><span class="target-value aggressive">35%</span></td>
+                <td><span class="delta up">+30%</span></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- Tech Stack -->
+<section class="section">
+    <div class="section-header">
+        <div class="section-label">Arsenal</div>
+        <h2 class="section-title">Technology & Tooling Stack</h2>
+    </div>
+
+    <div class="stack-grid">
+        <div class="stack-card">
+            <div class="stack-icon">&#129302;</div>
+            <h4>Claude & Claude Code</h4>
+            <p>AI assistants, insight generators, workflow automation</p>
+        </div>
+        <div class="stack-card">
+            <div class="stack-icon">&#128187;</div>
+            <h4>GitHub</h4>
+            <p>Automation scripts, AI workflow repos, version control</p>
+        </div>
+        <div class="stack-card">
+            <div class="stack-icon">&#9881;&#65039;</div>
+            <h4>Cimba.ai</h4>
+            <p>AI workflow orchestration, pipeline automation</p>
+        </div>
+        <div class="stack-card">
+            <div class="stack-icon">&#128640;</div>
+            <h4>Smartly</h4>
+            <p>Campaign automation, creative testing, cross-platform ops</p>
+        </div>
+        <div class="stack-card">
+            <div class="stack-icon">&#128202;</div>
+            <h4>BigQuery + Looker</h4>
+            <p>Centralized data warehouse & automated dashboards</p>
+        </div>
+        <div class="stack-card">
+            <div class="stack-icon">&#127912;</div>
+            <h4>Generative AI + Meta Audio</h4>
+            <p>Scalable creative production & localization</p>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Architecture -->
+<section class="section">
+    <div class="section-header">
+        <div class="section-label">System Design</div>
+        <h2 class="section-title">AI MarTech Architecture</h2>
+        <p class="section-desc">Six layers. End-to-end. Data flows down, intelligence flows up.</p>
+    </div>
+
+    <div class="arch-layers">
+        <div class="arch-layer">
+            <div class="layer-num">L1</div>
+            <div class="layer-info">
+                <h4>Advertising Platforms</h4>
+                <p>Meta Ads, Google Ads, Programmatic, Smartly &mdash; Campaign execution & performance data generation</p>
+            </div>
+        </div>
+        <div class="layer-arrow">&#8595;</div>
+        <div class="arch-layer">
+            <div class="layer-num">L2</div>
+            <div class="layer-info">
+                <h4>Data Collection & Signal Layer</h4>
+                <p>Event tracking, Conversion APIs, Attribution pipelines, Platform integrations &mdash; Signal quality is king</p>
+            </div>
+        </div>
+        <div class="layer-arrow">&#8595;</div>
+        <div class="arch-layer">
+            <div class="layer-num">L3</div>
+            <div class="layer-info">
+                <h4>Data Processing & Automation</h4>
+                <p>BigQuery, GitHub scripts, API connectors, Automated pipelines &mdash; Raw data to structured intelligence</p>
+            </div>
+        </div>
+        <div class="layer-arrow">&#8595;</div>
+        <div class="arch-layer">
+            <div class="layer-num">L4</div>
+            <div class="layer-info">
+                <h4>AI Intelligence Layer</h4>
+                <p>Claude, Cimba AI, XGBoost, Prophet &mdash; Anomaly detection, predictions, creative analysis, root cause</p>
+            </div>
+        </div>
+        <div class="layer-arrow">&#8595;</div>
+        <div class="arch-layer">
+            <div class="layer-num">L5</div>
+            <div class="layer-info">
+                <h4>Workflow Automation Layer</h4>
+                <p>Slack alerts, auto-reports, campaign launch automation, experiment tracking &mdash; Insights to action</p>
+            </div>
+        </div>
+        <div class="layer-arrow">&#8595;</div>
+        <div class="arch-layer">
+            <div class="layer-num">L6</div>
+            <div class="layer-info">
+                <h4>Creative AI Layer</h4>
+                <p>Generative AI, Meta audio tools, localization engines &mdash; Scalable creative production on demand</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- KPIs -->
+<section class="section" id="kpis">
+    <div class="section-header">
+        <div class="section-label">Success Metrics</div>
+        <h2 class="section-title">Aggressive KPI Scorecard</h2>
+        <p class="section-desc">If we can't measure it, it didn't happen. These are non-negotiable targets.</p>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-category">Acquisition Efficiency</div>
+            <h4>Blended CPA</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">Baseline</span>
+                <span class="kpi-after">-15%</span>
+            </div>
+            <p class="kpi-desc">Lower cost of growth across the entire paid media portfolio</p>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-category">Acquisition Efficiency</div>
+            <h4>90-Day ROAS</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">Baseline</span>
+                <span class="kpi-after">+20%</span>
+            </div>
+            <p class="kpi-desc">Shift from front-end CPA to long-term profitability</p>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-category">Acquisition Efficiency</div>
+            <h4>Incremental Conversions</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">Baseline</span>
+                <span class="kpi-after">+50%</span>
+            </div>
+            <p class="kpi-desc">Scale spend aggressively without degrading efficiency</p>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-category">Acquisition Efficiency</div>
+            <h4>Creative Win Rate</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">15%</span>
+                <span class="kpi-after">&gt;30%</span>
+            </div>
+            <p class="kpi-desc">New creatives outperforming channel median within 14 days</p>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-category">Operational Velocity</div>
+            <h4>Automation Rate</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">&lt;10%</span>
+                <span class="kpi-after">&gt;80%</span>
+            </div>
+            <p class="kpi-desc">Campaign management tasks fully automated</p>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-category">Operational Velocity</div>
+            <h4>Optimization Latency</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">48 hrs</span>
+                <span class="kpi-after">&lt;4 hrs</span>
+            </div>
+            <p class="kpi-desc">Time from anomaly detection to corrective action</p>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-category">Operational Velocity</div>
+            <h4>Experimentation Velocity</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">2/mo</span>
+                <span class="kpi-after">10/mo</span>
+            </div>
+            <p class="kpi-desc">5x increase in growth experiments launched per month</p>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-category">Operational Velocity</div>
+            <h4>Creative Fatigue Waste</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">&gt;20%</span>
+                <span class="kpi-after">&lt;5%</span>
+            </div>
+            <p class="kpi-desc">Budget spent on fatigued creatives slashed by 75%</p>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-category">Predictive & Strategic</div>
+            <h4>CPA Prediction Accuracy</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">N/A</span>
+                <span class="kpi-after">&lt;15% MAPE</span>
+            </div>
+            <p class="kpi-desc">7-day campaign-level CPA forecasts enabling proactive shifts</p>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-category">Predictive & Strategic</div>
+            <h4>Budget Allocation Uplift</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">0%</span>
+                <span class="kpi-after">+5%</span>
+            </div>
+            <p class="kpi-desc">AI-driven allocation vs manual &mdash; pure system-driven alpha</p>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-category">Predictive & Strategic</div>
+            <h4>Spend Leverage</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">$X M</span>
+                <span class="kpi-after">$3X M</span>
+            </div>
+            <p class="kpi-desc">Annualized media spend managed per headcount &mdash; the 3x multiplier</p>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-category">Reporting</div>
+            <h4>Manual Report Hours</h4>
+            <div class="kpi-values">
+                <span class="kpi-before">20/wk</span>
+                <span class="kpi-after">&lt;2/wk</span>
+            </div>
+            <p class="kpi-desc">90% reduction in time spent building reports</p>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Week-by-Week Sprint Plan -->
+<section class="section" id="sprints">
+    <div class="section-header">
+        <div class="section-label">Aggressive Sprint Plan</div>
+        <h2 class="section-title">Week-by-Week Execution</h2>
+        <p class="section-desc">26 weeks. 26 deliverables. No dead weeks. Every sprint moves the needle.</p>
+    </div>
+
+    <h3 style="color: var(--accent); font-size: 1rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: 1px;">PHASE 1: FOUNDATIONS (Weeks 1-8)</h3>
+    <div class="sprint-timeline">
+        <div class="sprint-week">
+            <div class="week-num">Week 1</div>
+            <h5>Kickoff & Audit</h5>
+            <p>Map all data sources, identify gaps, define schema for BigQuery</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 2</div>
+            <h5>Data Connectors Live</h5>
+            <p>Fivetran/Airbyte for Google Ads & Meta Ads connected to BigQuery</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 3</div>
+            <h5>All Channels Ingested</h5>
+            <p>SRNs, Programmatic, Snapchat, Twitter data flowing into warehouse</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 4</div>
+            <h5>Dashboard V1 Live</h5>
+            <p>Looker/Tableau: Pacing dashboard + Channel Mix view operational</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 5</div>
+            <h5>AI Bootcamp Starts</h5>
+            <p>Team training: Claude, prompt engineering, GitHub basics, automation</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 6</div>
+            <h5>Anomaly Alerts V1</h5>
+            <p>CPA & spend anomaly detection live with Slack notifications</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 7</div>
+            <h5>CAPI Upgrades</h5>
+            <p>Advanced conversion API integrations for Meta & Google deployed</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 8</div>
+            <h5>Competitor Bot V1</h5>
+            <p>Automated competitor monitoring + daily Slack intelligence summaries</p>
+        </div>
+    </div>
+
+    <h3 style="color: var(--gold); font-size: 1rem; font-weight: 700; margin: 2.5rem 0 1rem; letter-spacing: 1px;">PHASE 2: INTELLIGENCE (Weeks 9-18)</h3>
+    <div class="sprint-timeline">
+        <div class="sprint-week">
+            <div class="week-num">Week 9</div>
+            <h5>CPA Model Training</h5>
+            <p>Feature engineering + model training on 12 months of historical data</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 10</div>
+            <h5>CPA Predictions Live</h5>
+            <p>7-day CPA forecasts outputting daily to data warehouse</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 11</div>
+            <h5>Creative Fatigue V1</h5>
+            <p>Decay curve analysis + auto-flagging fatigued creatives</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 12</div>
+            <h5>Root Cause Engine</h5>
+            <p>Auto-decomposition of CPA changes by campaign, geo, creative</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 13</div>
+            <h5>3-Month Review</h5>
+            <p>Critical milestone check. All Phase 1 KPIs must be met. Course correct.</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 14</div>
+            <h5>Creative Intel System</h5>
+            <p>Hook, offer, format performance analysis by audience & geography</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 15</div>
+            <h5>Campaign Auto-Setup</h5>
+            <p>Smartly template-based campaign creation with auto-budget allocation</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 16</div>
+            <h5>Daily Insight Bot V2</h5>
+            <p>Enhanced morning intelligence with predictions + anomalies + actions</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 17</div>
+            <h5>Experiment Tracker</h5>
+            <p>Auto-logging experiments + searchable learning repository live</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 18</div>
+            <h5>Narrative Generator</h5>
+            <p>Auto-generated weekly performance narratives for leadership reviews</p>
+        </div>
+    </div>
+
+    <h3 style="color: var(--green); font-size: 1rem; font-weight: 700; margin: 2.5rem 0 1rem; letter-spacing: 1px;">PHASE 3: DOMINANCE (Weeks 19-26)</h3>
+    <div class="sprint-timeline">
+        <div class="sprint-week">
+            <div class="week-num">Week 19</div>
+            <h5>Budget Optimizer V1</h5>
+            <p>Linear programming model for cross-channel budget allocation</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 20</div>
+            <h5>LTV Model Training</h5>
+            <p>BG/NBD + Gamma-Gamma model on user transaction data</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 21</div>
+            <h5>LTV Bidding Live</h5>
+            <p>Predicted LTV values pushed to ad platforms via conversion APIs</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 22</div>
+            <h5>Creative AI at Scale</h5>
+            <p>Generative multilingual voiceovers + regional variations in production</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 23</div>
+            <h5>AI Copilot Launch</h5>
+            <p>Internal Claude assistant for instant performance Q&A goes live</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 24</div>
+            <h5>Weekend Bot + 24/7</h5>
+            <p>Full automated monitoring coverage including weekends & holidays</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 25</div>
+            <h5>Full System Integration</h5>
+            <p>All 20 workflows connected, tested, and running in production</p>
+        </div>
+        <div class="sprint-week">
+            <div class="week-num">Week 26</div>
+            <h5>Mission Complete</h5>
+            <p>Final KPI audit. Team operates at 3x. India's #1 AI perf marketing team.</p>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Non-negotiable Rules -->
+<section class="section">
+    <div class="section-header">
+        <div class="section-label">Operating Principles</div>
+        <h2 class="section-title">Non-Negotiable Rules of Engagement</h2>
+    </div>
+
+    <div class="rules-grid">
+        <div class="rule-card">
+            <h4>No Dead Weeks</h4>
+            <p>Every single week has a deliverable. If it's not shipped, it's a failure. We track weekly, not monthly.</p>
+        </div>
+        <div class="rule-card">
+            <h4>Automate Before You Hire</h4>
+            <p>If a task is repetitive, the answer is automation, not headcount. Build systems, not spreadsheets.</p>
+        </div>
+        <div class="rule-card">
+            <h4>AI-First, Always</h4>
+            <p>Before doing anything manually, ask: "Can AI do this?" If yes, build it. If not yet, plan to build it.</p>
+        </div>
+        <div class="rule-card">
+            <h4>Speed Over Perfection</h4>
+            <p>Ship V1 fast, iterate weekly. A working prototype today beats a perfect solution next quarter.</p>
+        </div>
+        <div class="rule-card">
+            <h4>Measure Everything</h4>
+            <p>If we can't quantify the impact, it doesn't count. Every workflow needs a before/after metric.</p>
+        </div>
+        <div class="rule-card">
+            <h4>10x Thinking</h4>
+            <p>Don't optimize for 10% better. Design for 10x leverage. That's how 10 people output like 30.</p>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section">
+    <h2>The Clock Starts Now.</h2>
+    <p>26 weeks to build India's most advanced AI-first performance marketing team.<br>No excuses. No delays. Just execution.</p>
+    <a href="#" class="cta-btn">LET'S BUILD THIS</a>
+    <p style="margin-top: 3rem; font-size: 0.75rem; color: var(--text-muted);">Project Chimera &mdash; Instamart Growth Team &mdash; Confidential</p>
+</section>
+
+<footer>
+    <p>Project Chimera &copy; 2026 &mdash; Instamart AI Transformation Initiative &mdash; Internal & Confidential</p>
+</footer>
+
+</body>
+</html>
